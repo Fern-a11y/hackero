@@ -1,0 +1,98 @@
+
+name: Build Hacker OS
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Create app configuration
+        shell: pwsh
+        run: |
+          @'
+          {
+            "name": "hacker-os",
+            "version": "1.0.0",
+            "description": "Hacker OS",
+            "main": "main.js",
+            "scripts": {
+              "build": "electron-builder --win nsis"
+            },
+            "devDependencies": {
+              "electron": "latest",
+              "electron-builder": "latest"
+            },
+            "build": {
+              "appId": "com.hackeros.desktop",
+              "productName": "Hacker OS",
+              "directories": {
+                "output": "release"
+              },
+              "files": [
+                "index.html",
+                "style.css",
+                "script.js",
+                "main.js",
+                "package.json"
+              ],
+              "win": {
+                "target": "nsis"
+              }
+            }
+          }
+          '@ | Set-Content package.json -Encoding utf8
+
+          @'
+          const { app, BrowserWindow } = require("electron");
+
+          function createWindow() {
+            const win = new BrowserWindow({
+              width: 1400,
+              height: 900,
+              minWidth: 900,
+              minHeight: 600,
+              title: "Hacker OS",
+              autoHideMenuBar: true,
+              backgroundColor: "#050505",
+              webPreferences: {
+                nodeIntegration: false,
+                contextIsolation: true
+              }
+            });
+
+            win.loadFile("index.html");
+          }
+
+          app.whenReady().then(createWindow);
+
+          app.on("window-all-closed", () => {
+            if (process.platform !== "darwin") app.quit();
+          });
+          '@ | Set-Content main.js -Encoding utf8
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build Windows application
+        run: npm run build
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hacker-OS-Windows
+          path: release/*.exe
+          if-no-files-found: error
