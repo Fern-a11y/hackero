@@ -1,0 +1,11 @@
+{
+  "name": "Hacker OS",
+  "start_url": "index.html",
+  "icons": [
+    {
+      "src": "assets/Hacker.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

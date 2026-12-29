@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <link rel="manifest" href="manifest.json" />
+    <!-- ... -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacker OS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="desktop">
+
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-icon">H_</span>
+                <span>HACKER OS</span>
+            </div>
+
+            <div class="topbar-center">
+                <span class="online-dot"></span>
+                SYSTEM ONLINE
+            </div>
+
+            <div class="topbar-right">
+                <span id="username-display">ADMIN</span>
+                <span class="version">V 2.0</span>
+            </div>
+        </header>
+
+        <div class="desktop-layout">
+
+            <aside class="sidebar">
+                <div class="sidebar-heading">WORKSPACE</div>
+
+                <button class="sidebar-button active" data-open-tab="dashboard">
+                    <span>▦</span> Dashboard
+                </button>
+
+                <button class="sidebar-button" data-open-tab="terminal">
+                    <span>⌘</span> Terminal
+                </button>
+
+                <button class="sidebar-button" data-open-tab="browser">
+                    <span>◎</span> Browser
+                </button>
+
+                <button class="sidebar-button" data-open-tab="files">
+                    <span>▤</span> File Explorer
+                </button>
+
+                <button class="sidebar-button" data-open-tab="system">
+                    <span>◈</span> System Monitor
+                </button>
+
+                <button class="sidebar-button" data-open-tab="settings">
+                    <span>⚙</span> Settings
+                </button>
+
+                <div class="sidebar-bottom">
+                    <button id="shutdown-button" class="shutdown-button">
+                        <span>⏻</span> Shut down
+                    </button>
+                </div>
+            </aside>
+
+            <main class="workspace">
+
+                <div class="tab-bar">
+                    <div id="tab-list" class="tab-list"></div>
+
+                    <button id="new-tab-button" class="new-tab-button"
+                        title="New tab">+</button>
+
+                    <span id="tab-count" class="tab-count">0 TABS</span>
+                </div>
+
+                <div class="pages-container">
+
+                    <!-- DASHBOARD -->
+                    <section class="page active" id="page-dashboard">
+                        <div class="page-heading">
+                            <div>
+                                <div class="eyebrow">SYSTEM OVERVIEW</div>
+                                <h1>Dashboard</h1>
+                                <p>Welcome back to Hacker OS.</p>
+                            </div>
+                            <div class="status-pill">
+                                <span class="online-dot"></span> ONLINE
+                            </div>
+                        </div>
+
+                        <div class="dashboard-grid">
+                            <div class="stat-card">
+                                <div class="stat-label">SYSTEM STATUS</div>
+                                <div class="stat-value green">ONLINE</div>
+                                <div class="stat-description">All systems operational</div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-label">OPEN TABS</div>
+                                <div class="stat-value" id="dashboard-tabs">1</div>
+                                <div class="stat-description">Active workspace tabs</div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-label">NETWORK</div>
+                                <div class="stat-value green" id="dashboard-network">ONLINE</div>
+                                <div class="stat-description">Connection status</div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-label">UPTIME</div>
+                                <div class="stat-value" id="uptime-stat">00:00</div>
+                                <div class="stat-description">Current session</div>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-heading">QUICK ACCESS</div>
+                            <div class="quick-grid">
+                                <button data-open-tab="terminal">
+                                    <span>⌘</span>
+                                    <strong>Terminal</strong>
+                                    <small>Command interface</small>
+                                </button>
+
+                                <button data-open-tab="browser">
+                                    <span>◎</span>
+                                    <strong>Browser</strong>
+                                    <small>Explore the web</small>
+                                </button>
+
+                                <button data-open-tab="files">
+                                    <span>▤</span>
+                                    <strong>Files</strong>
+                                    <small>Manage your files</small>
+                                </button>
+
+                                <button data-open-tab="system">
+                                    <span>◈</span>
+                                    <strong>System</strong>
+                                    <small>Monitor performance</small>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-heading">SYSTEM LOG</div>
+                            <div class="system-log">
+                                <p><span>[OK]</span> Hacker OS initialized.</p>
+                                <p><span>[OK]</span> Desktop environment loaded.</p>
+                                <p><span>[OK]</span> Virtual file system ready.</p>
+                                <p><span>[OK]</span> User session active.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- TERMINAL -->
+                    <section class="page" id="page-terminal">
+                        <div class="page-heading">
+                            <div>
+                                <div class="eyebrow">COMMAND INTERFACE</div>
+                                <h1>Terminal</h1>
+                                <p>Execute Hacker OS commands.</p>
+                            </div>
+                        </div>
+
+                        <div class="terminal-window">
+                            <div class="terminal-header">
+                                <div class="terminal-dots">
+                                    <i></i><i></i><i></i>
+                                </div>
+                                <span>hacker-terminal</span>
+                            </div>
+
+                            <div id="terminal-output" class="terminal-output">
+                                <p class="terminal-green">HACKER OS TERMINAL [VERSION 2.0]</p>
+                                <p>Type <span class="terminal-green">help</span> to see available commands.</p>
+                            </div>
+
+                            <div class="terminal-input-row">
+                                <span class="terminal-prompt">admin@hacker:~$</span>
+                                <input id="terminal-input" autocomplete="off"
+                                    spellcheck="false">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- BROWSER -->
+                    <section class="page" id="page-browser">
+                        <div class="page-heading">
+                            <div>
+                                <div class="eyebrow">NETWORK INTERFACE</div>
+                                <h1>Web Browser</h1>
+                                <p>Browse websites from Hacker OS.</p>
+                            </div>
+                            <div class="status-pill">WEB ENGINE</div>
+                        </div>
+
+                        <div class="browser-toolbar">
+                            <button id="browser-home" title="Home">⌂</button>
+                            <button id="browser-back" title="Back">←</button>
+                            <button id="browser-forward" title="Forward">→</button>
+                            <button id="browser-refresh" title="Refresh">↻</button>
+
+                            <input id="browser-url"
+                                placeholder="Enter URL or search..."
+                                autocomplete="off">
+
+                            <button id="browser-go">GO</button>
+                        </div>
+
+                        <div class="browser-bookmarks">
+                            <button data-browser-url="https://www.google.com">Google</button>
+                            <button data-browser-url="https://github.com">GitHub</button>
+                            <button data-browser-url="https://www.wikipedia.org">Wikipedia</button>
+                            <button data-browser-url="https://www.youtube.com">YouTube</button>
+                        </div>
+
+                        <div id="browser-homepage" class="browser-homepage">
+                            <div class="browser-home-content">
+                                <div class="browser-home-logo">H_</div>
+                                <div class="eyebrow">HACKER OS SEARCH</div>
+                                <h2>THE INTERNET <span>AWAITS.</span></h2>
+                                <p>Search the web or enter a website address.</p>
+
+                                <div class="browser-search-box">
+                                    <input id="browser-search-input"
+                                        placeholder="Search anything...">
+                                    <button id="browser-search-button">SEARCH →</button>
+                                </div>
+
+                                <div class="browser-home-links">
+                                    <button data-browser-url="https://www.google.com">GOOGLE ↗</button>
+                                    <button data-browser-url="https://github.com">GITHUB ↗</button>
+                                    <button data-browser-url="https://www.wikipedia.org">WIKIPEDIA ↗</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="browser-view" class="browser-view hidden">
+                            <iframe id="browser-frame"
+                                title="Hacker OS Browser"
+                                allow="fullscreen"
+                                referrerpolicy="no-referrer">
+                            </iframe>
+                        </div>
+
+                        <div class="browser-footer">
+                            <span>HACKER OS BROWSER</span>
+                            <span id="browser-status">READY</span>
+                        </div>
+                    </section>
+
+                    <!-- FILE EXPLORER -->
+                    <section class="page" id="page-files">
+                        <div class="page-heading">
+                            <div>
+                                <div class="eyebrow">FILE MANAGEMENT</div>
+                                <h1>File Explorer</h1>
+                                <p>Manage your virtual files.</p>
+                            </div>
+                        </div>
+
+                        <div class="file-toolbar">
+                            <button id="file-new">+ New file</button>
+                            <button id="folder-new">+ New folder</button>
+                            <button id="file-rename">Rename</button>
+                            <button id="file-delete">Delete</button>
+                        </div>
+
+                        <div class="file-layout">
+                            <div class="file-sidebar">
+                                <div class="panel-heading">LOCATIONS</div>
+                                <button id="folder-home">⌂ Home</button>
+                                <button id="file-home-shortcut">▤ My files</button>
+                            </div>
+
+                            <div class="file-main">
+                                <div class="file-path">
+                                    <span id="current-folder-name">Home</span>
+                                    <span id="file-count">0 ITEMS</span>
+                                </div>
+
+                                <div id="file-list" class="file-list"></div>
+
+                                <div class="file-editor-area">
+                                    <div class="editor-heading">
+                                        <span id="editor-filename">No file selected</span>
+                                        <span id="editor-status">READY</span>
+                                    </div>
+
+                                    <textarea id="file-editor"
+                                        placeholder="Select a file to edit..."></textarea>
+
+                                    <button id="file-save">Save file</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SYSTEM MONITOR -->
+                    <section class="page" id="page-system">
+                        <div class="page-heading">
+                            <div>
+                                <div class="eyebrow">PERFORMANCE</div>
+                                <h1>System Monitor</h1>
+                                <p>System information and monitoring.</p>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-grid">
+                            <div class="stat-card">
+                                <div class="stat-label">PLATFORM</div>
+                                <div class="stat-value" id="dashboard-platform">WEB</div>
+                                <div class="stat-description">Runtime environment</div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-label">SCREEN</div>
+                                <div class="stat-value" id="dashboard-screen">---</div>
+                                <div class="stat-description">Display resolution</div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-label">MEMORY</div>
+                                <div class="stat-value" id="memory-stat">N/A</div>
+                                <div class="stat-description">Browser memory estimate</div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-label">CONNECTION</div>
+                                <div class="stat-value green" id="system-connection">ONLINE</div>
+                                <div class="stat-description">Network connection</div>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-heading">SYSTEM INFORMATION</div>
+                            <div class="info-list">
+                                <div><span>Operating system</span><strong>Hacker OS</strong></div>
+                                <div><span>Environment</span><strong>Browser</strong></div>
+                                <div><span>Language</span><strong id="system-language">---</strong></div>
+                                <div><span>Screen size</span><strong id="system-screen">---</strong></div>
+                                <div><span>CPU cores</span><strong id="cpu-stat">N/A</strong></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SETTINGS -->
+                    <section class="page" id="page-settings">
+                        <div class="page-heading">
+                            <div>
+                                <div class="eyebrow">CONFIGURATION</div>
+                                <h1>Settings</h1>
+                                <p>Customize your environment.</p>
+                            </div>
+                        </div>
+
+                        <div class="panel settings-panel">
+                            <div class="panel-heading">USER SETTINGS</div>
+
+                            <label class="setting-row">
+                                <span>
+                                    <strong>Username</strong>
+                                    <small>Change your display name.</small>
+                                </span>
+                                <input id="setting-username" value="ADMIN">
+                            </label>
+
+                            <label class="setting-row">
+                                <span>
+                                    <strong>Animations</strong>
+                                    <small>Enable interface animations.</small>
+                                </span>
+                                <input id="setting-animations" type="checkbox" checked>
+                            </label>
+
+                            <label class="setting-row">
+                                <span>
+                                    <strong>Sound effects</strong>
+                                    <small>Interface sound effects.</small>
+                                </span>
+                                <input id="setting-sound" type="checkbox">
+                            </label>
+                        </div>
+
+                        <div class="panel settings-panel">
+                            <div class="panel-heading">APPEARANCE</div>
+                            <div class="theme-options">
+                                <button data-theme="green" class="theme-button active">Matrix Green</button>
+                                <button data-theme="blue" class="theme-button">Cyber Blue</button>
+                                <button data-theme="purple" class="theme-button">Neon Purple</button>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+            </main>
+        </div>
+
+
+<div class="windows-tray">
+
+    <div class="tray-left">
+        <button class="tray-start-button"
+            title="Hacker OS Dashboard"
+            data-open-tab="dashboard">⊞</button>
+
+        <span class="tray-app-label">HACKER OS</span>
+    </div>
+
+    <div class="tray-center">
+        <div class="tray-status">
+            <span id="tray-network">● ONLINE</span>
+            <span id="tray-battery">BATTERY N/A</span>
+        </div>
+
+        <div class="tray-clock">
+            <div id="tray-time">00:00</div>
+            <div id="tray-date">29-12-2026</div>
+        </div>
+    </div>
+
+</div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
